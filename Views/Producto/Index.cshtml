@@ -1,0 +1,48 @@
+﻿@model List<TiendaWeb.Models.Producto>
+
+@{
+    ViewData["Title"] = "Catálogo de Productos";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">
+    ➕ Nuevo Producto
+</a>
+
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var producto in Model)
+        {
+            <tr>
+                <td>@producto.Id</td>
+                <td>@producto.Nombre</td>
+                <td>@producto.Precio.ToString("C0")</td>
+                <td>
+                    @if (producto.Stock > 0)
+                    {
+                        <span class="badge bg-success">@producto.Stock unidades</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Agotado</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Detalle" asp-route-id="@producto.Id" class="btn btn-info btn-sm">
+                        Ver
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

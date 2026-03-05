@@ -1,0 +1,19 @@
+﻿@model TiendaWeb.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalle del Producto";
+}
+
+<h2>Detalle del Producto</h2>
+
+<div class="card" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Nombre</h5>
+        <p class="card-text">
+            <strong>ID:</strong> @Model.Id <br />
+            <strong>Precio:</strong> RD$ @Model.Precio
+        </p>
+
+        <a asp-action="Index" class="btn btn-primary">Volver</a>
+    </div>
+</div>
